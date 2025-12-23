@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    /* Oceanic Depth Palette */
+    --color-ocean-50: #f0f9ff;
+    --color-ocean-100: #e0f2fe;
+    --color-ocean-200: #bae6fd;
+    --color-ocean-300: #7dd3fc;
+    --color-ocean-400: #38bdf8;
+    --color-ocean-500: #0ea5e9;
+    --color-ocean-600: #0284c7;
+    --color-ocean-700: #0369a1;
+    --color-ocean-800: #075985;
+    --color-ocean-900: #0c4a6e;
+    --color-ocean-950: #082f49;
+
+    --color-depth-50: #f8fafc;
+    --color-depth-100: #f1f5f9;
+    --color-depth-200: #e2e8f0;
+    --color-depth-300: #cbd5e1;
+    --color-depth-400: #94a3b8;
+    --color-depth-500: #64748b;
+    --color-depth-600: #475569;
+    --color-depth-700: #334155;
+    --color-depth-800: #1e293b;
+    --color-depth-900: #0f172a;
+    --color-depth-950: #020617;
+}
+
+/* Custom Utilities & Animations */
+@layer utilities {
+    .glass {
+        @apply bg-white/70 dark:bg-depth-900/70 backdrop-blur-xl border border-white/20 dark:border-white/5 shadow-xl;
+    }
+
+    .glass-card {
+        @apply bg-white/80 dark:bg-depth-800/50 backdrop-blur-md border border-slate-200/60 dark:border-white/5 shadow-lg hover:shadow-xl transition-all duration-300;
+    }
+
+    .glass-header {
+        @apply bg-white/80 dark:bg-depth-950/80 backdrop-blur-md border-b border-slate-200/60 dark:border-white/5;
+    }
+
+    .glass-sidebar {
+        @apply bg-white/90 dark:bg-depth-900/90 backdrop-blur-xl border-r border-slate-200/60 dark:border-white/5;
+    }
+
+    .text-glow {
+        text-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+    }
+
+    .text-glow-sm {
+        text-shadow: 0 0 10px rgba(14, 165, 233, 0.3);
+    }
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-glow {
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.animate-shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
